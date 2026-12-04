@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefWidth="560.0" prefHeight="680.0"
+           style="-fx-background-color: #302e2b;"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="gui.ChessBoardController">
+
+    <BorderPane>
+        <top>
+            <HBox alignment="CENTER_LEFT" spacing="10.0"
+                  style="-fx-background-color: #262421; -fx-padding: 10 16;">
+                <Button text="← Menu" onAction="#handleBackToMenu"
+                        style="-fx-background-color: #3c3a37; -fx-text-fill: #ebecd0; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox alignment="CENTER">
+                    <Label text="♟ CHESS ARENA"
+                           style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="modeBadgeLabel" text="Mode: Human vs Human"
+                           style="-fx-text-fill: #81b64c; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Reset" onAction="#handleResetBoard"
+                        style="-fx-background-color: #81b64c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            </HBox>
+        </top>
+
+        <center>
+            <VBox alignment="CENTER" spacing="8.0">
+                <padding>
+                    <Insets top="8.0" right="16.0" bottom="10.0" left="16.0"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0" maxWidth="448.0"
+                      style="-fx-background-color: #262421; -fx-background-radius: 8; -fx-padding: 7 12;">
+                    <Label text="♟" style="-fx-background-color: #d6d6d6; -fx-text-fill: #262421; -fx-font-size: 16px; -fx-padding: 3 8; -fx-background-radius: 6;"/>
+                    <VBox>
+                        <Label fx:id="blackPlayerLabel" text="Player 2 (Black)" style="-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <Label fx:id="blackStatusLabel" text="Waiting..." style="-fx-text-fill: #9e9c98; -fx-font-size: 11px;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Declare Result" onAction="#handleShowSampleEnd"
+                            style="-fx-background-color: #3c3a37; -fx-text-fill: #ebecd0; -fx-font-size: 11px; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                </HBox>
+
+                <GridPane fx:id="chessGrid" alignment="CENTER" prefWidth="448.0" prefHeight="448.0"
+                          maxWidth="448.0" maxHeight="448.0"
+                          style="-fx-border-color: #262421; -fx-border-width: 3;"/>
+
+                <Label fx:id="feedbackLabel" text="White to move. Select a piece." maxWidth="448.0" alignment="CENTER"
+                       style="-fx-background-color: #262421; -fx-text-fill: #ebecd0; -fx-font-size: 12px; -fx-padding: 6 10; -fx-background-radius: 6;"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0" maxWidth="448.0"
+                      style="-fx-background-color: #262421; -fx-background-radius: 8; -fx-padding: 7 12;">
+                    <Label text="♙" style="-fx-background-color: #ebecd0; -fx-text-fill: #262421; -fx-font-size: 16px; -fx-padding: 3 8; -fx-background-radius: 6;"/>
+                    <VBox>
+                        <Label fx:id="whitePlayerLabel" text="Player 1 (White)" style="-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <Label fx:id="whiteStatusLabel" text="Your Turn (White)" style="-fx-text-fill: #81b64c; -fx-font-weight: bold; -fx-font-size: 11px;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="10:00" style="-fx-background-color: #81b64c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 5 10; -fx-background-radius: 6;"/>
+                </HBox>
+            </VBox>
+        </center>
+    </BorderPane>
+
+    <VBox fx:id="resultOverlay" alignment="CENTER" spacing="12.0" visible="false" managed="false"
+          style="-fx-background-color: #181715;">
+        <VBox alignment="CENTER" spacing="12.0" maxWidth="320.0"
+              style="-fx-background-color: #262421; -fx-border-color: #81b64c; -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; -fx-padding: 24;">
+            <Label text="GAME OVER" style="-fx-text-fill: #81b64c; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Label fx:id="resultTitleLabel" text="White Wins!" style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label fx:id="resultDetailLabel" text="Checkmate — +3 Points Awarded" wrapText="true"
+                   style="-fx-text-fill: #ebecd0; -fx-font-size: 12px;"/>
+            <Button text="Play Again" maxWidth="Infinity" onAction="#handleResetBoard"
+                    style="-fx-background-color: #81b64c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 9 14; -fx-cursor: hand;"/>
+            <Button text="Back to Main Menu" maxWidth="Infinity" onAction="#handleBackToMenu"
+                    style="-fx-background-color: #3c3a37; -fx-text-fill: #ebecd0; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 9 14; -fx-cursor: hand;"/>
+        </VBox>
+    </VBox>
+
+</StackPane>

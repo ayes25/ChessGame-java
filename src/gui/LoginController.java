@@ -14,14 +14,23 @@ import javafx.scene.layout.VBox;
 
 public class LoginController {
 
-    // Temporary in-memory user store (username -> password)
     private static final Map<String, String> USERS = new HashMap<>();
 
     static {
         USERS.put("player1", "1234");
+        USERS.put("player1@chess.com", "1234");
     }
 
     private boolean isSignUpMode = false;
+
+    @FXML
+    private VBox welcomeBox;
+
+    @FXML
+    private VBox emailFormBox;
+
+    @FXML
+    private Button topLoginBtn;
 
     @FXML
     private Label modeTitleLabel;
@@ -51,6 +60,26 @@ public class LoginController {
     private Hyperlink switchModeLink;
 
     @FXML
+    private void showEmailForm() {
+        clearStatus();
+        welcomeBox.setVisible(false);
+        welcomeBox.setManaged(false);
+        emailFormBox.setVisible(true);
+        emailFormBox.setManaged(true);
+        topLoginBtn.setVisible(false);
+    }
+
+    @FXML
+    private void showWelcomeScreen() {
+        clearStatus();
+        emailFormBox.setVisible(false);
+        emailFormBox.setManaged(false);
+        welcomeBox.setVisible(true);
+        welcomeBox.setManaged(true);
+        topLoginBtn.setVisible(true);
+    }
+
+    @FXML
     private void toggleMode() {
         isSignUpMode = !isSignUpMode;
         clearStatus();
@@ -58,15 +87,15 @@ public class LoginController {
         confirmPasswordField.clear();
 
         if (isSignUpMode) {
-            modeTitleLabel.setText("Create Player Account");
+            modeTitleLabel.setText("Create Account");
             submitButton.setText("Sign Up");
             switchPromptLabel.setText("Already have an account?");
-            switchModeLink.setText("Login");
+            switchModeLink.setText("Log In");
             confirmPasswordBox.setVisible(true);
             confirmPasswordBox.setManaged(true);
         } else {
-            modeTitleLabel.setText("Player Login");
-            submitButton.setText("Login");
+            modeTitleLabel.setText("Log In with Email");
+            submitButton.setText("Log In");
             switchPromptLabel.setText("New player?");
             switchModeLink.setText("Sign Up");
             confirmPasswordBox.setVisible(false);
@@ -81,12 +110,12 @@ public class LoginController {
         String password = passwordField.getText();
 
         if (username.isEmpty() || password.isEmpty()) {
-            showError("Username aur password dono fill karna zaroori hain.");
+            showError("Email/Username aur password dono fill karna zaroori hain.");
             return;
         }
 
         if (username.length() < 3) {
-            showError("Username kam az kam 3 characters ka hona chahiye.");
+            showError("Kam az kam 3 characters ka username/email likhein.");
             return;
         }
 
@@ -102,19 +131,19 @@ public class LoginController {
             }
             String key = username.toLowerCase();
             if (USERS.containsKey(key)) {
-                showError("Yeh username pehle se registered hai. Login try karein.");
+                showError("Yeh account pehle se registered hai. Log In try karein.");
                 return;
             }
 
             USERS.put(key, password);
             GameSession.playerName = username;
-            showSuccess("Account ban gaya! Ab login ho rahe hain...");
+            showSuccess("Account ban gaya! Login ho rahe hain...");
             navigateToNextScreen();
         } else {
             String key = username.toLowerCase();
             String savedPassword = USERS.get(key);
             if (savedPassword == null || !savedPassword.equals(password)) {
-                showError("Invalid username ya password.");
+                showError("Invalid email/username ya password.");
                 return;
             }
 
@@ -125,20 +154,25 @@ public class LoginController {
     }
 
     @FXML
-    private void handleGuestLogin() {
-        clearStatus();
-        GameSession.playerName = "Guest";
-        showSuccess("Guest mode mein enter ho rahe hain...");
+    private void handleGoogleLogin() {
+        GameSession.playerName = "Google Player";
         navigateToNextScreen();
     }
 
-private void navigateToNextScreen() {
+    @FXML
+    private void handleGuestLogin() {
+        GameSession.playerName = "Guest";
+        navigateToNextScreen();
+    }
+
+    private void navigateToNextScreen() {
         try {
             App.setRoot("main_menu");
         } catch (IOException e) {
             showError("Main Menu load karne mein masla aaya: " + e.getMessage());
         }
     }
+
     private void showError(String message) {
         statusLabel.setStyle("-fx-text-fill: #fca5a5; -fx-font-size: 12px;");
         statusLabel.setText(message);

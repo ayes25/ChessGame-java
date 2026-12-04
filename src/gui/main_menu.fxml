@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="14.0" prefWidth="560.0" prefHeight="680.0"
+      style="-fx-background-color: #302e2b;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="gui.MainMenuController">
+
+    <padding>
+        <Insets top="30.0" right="40.0" bottom="30.0" left="40.0"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="14.0" maxWidth="380.0"
+          style="-fx-background-color: #262421; -fx-border-color: #739552; -fx-border-width: 1.5; -fx-background-radius: 12; -fx-border-radius: 12; -fx-padding: 28;">
+
+        <Label text="♟ CHESS ARENA"
+               style="-fx-text-fill: #ffffff; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <Label fx:id="welcomeLabel" text="Welcome, Player!"
+               style="-fx-text-fill: #81b64c; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+        <Label text="Select a Game Mode or View Records"
+               style="-fx-text-fill: #bababa; -fx-font-size: 12px;"/>
+
+        <Button text="👥  Human vs Human (PvP)" maxWidth="Infinity" onAction="#handleStartPvP"
+                style="-fx-background-color: #81b64c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 11 16; -fx-cursor: hand;"/>
+
+        <Button text="🤖  Human vs Computer (Minimax)" maxWidth="Infinity" onAction="#handleStartPvC"
+                style="-fx-background-color: #739552; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 11 16; -fx-cursor: hand;"/>
+
+        <Button text="📜  Game History" maxWidth="Infinity" onAction="#handleOpenHistory"
+                style="-fx-background-color: #3c3a37; -fx-border-color: #739552; -fx-text-fill: #ebecd0; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10 16; -fx-cursor: hand;"/>
+
+        <Button text="🏆  Leaderboard" maxWidth="Infinity" onAction="#handleOpenLeaderboard"
+                style="-fx-background-color: #3c3a37; -fx-border-color: #739552; -fx-text-fill: #ebecd0; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10 16; -fx-cursor: hand;"/>
+
+        <Button text="Logout" maxWidth="Infinity" onAction="#handleLogout"
+                style="-fx-background-color: transparent; -fx-border-color: #f87171; -fx-text-fill: #f87171; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+    </VBox>
+</VBox>
