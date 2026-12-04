@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.WelcomeController" prefWidth="560" prefHeight="680" style="-fx-background-color: #262421;">
+    <top>
+        <HBox alignment="CENTER" prefHeight="64.0" style="-fx-padding: 16 24 8 24;">
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER" spacing="6.0">
+                <Label text="?" style="-fx-text-fill: #81b64c; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                <Label text="Chess.com" style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Log In" onAction="#handleOpenEmailLogin" style="-fx-background-color: transparent; -fx-text-fill: #e5e5e5; -fx-font-size: 15px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+    <center>
+        <StackPane>
+            <VBox alignment="CENTER" mouseTransparent="true" translateY="-28">
+                <HBox alignment="CENTER">
+                    <Rectangle width="115" height="40" fill="#302d2a"/><Rectangle width="115" height="40" fill="#262421"/><Rectangle width="115" height="40" fill="#302d2a"/><Rectangle width="115" height="40" fill="#262421"/>
+                </HBox>
+                <HBox alignment="CENTER">
+                    <Rectangle width="115" height="40" fill="#262421"/><Rectangle width="115" height="40" fill="#302d2a"/><Rectangle width="115" height="40" fill="#262421"/><Rectangle width="115" height="40" fill="#302d2a"/>
+                </HBox>
+            </VBox>
+            <VBox alignment="CENTER" spacing="14.0" maxWidth="400">
+                <padding><Insets top="8" right="28" bottom="24" left="28"/></padding>
+                <StackPane prefHeight="155">
+                    <VBox alignment="CENTER" spacing="-7">
+                        <Circle radius="23" fill="#81b64c"/>
+                        <Rectangle width="58" height="11" arcWidth="10" arcHeight="10" fill="#76a843"/>
+                        <Polygon points="20,0 54,0 68,72 6,72" fill="#81b64c"/>
+                        <Rectangle width="90" height="16" arcWidth="16" arcHeight="16" fill="#6b993c"/>
+                    </VBox>
+                </StackPane>
+                <VBox alignment="CENTER" spacing="2.0">
+                    <Label text="Play. Learn." style="-fx-text-fill: #ffffff; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                    <Label text="Have Fun!" style="-fx-text-fill: #ffffff; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                    <padding><Insets bottom="12"/></padding>
+                </VBox>
+                <Button onAction="#handleGoogleLogin" maxWidth="Infinity" prefHeight="52.0" style="-fx-background-color: #363431; -fx-background-radius: 10; -fx-border-color: #484541; -fx-border-radius: 10; -fx-cursor: hand;">
+                    <graphic><HBox alignment="CENTER" spacing="12.0"><Label text="G" style="-fx-text-fill: #4285F4; -fx-font-size: 20px; -fx-font-weight: bold;"/><Label text="Continue with Google" style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;"/></HBox></graphic>
+                </Button>
+                <HBox alignment="CENTER" spacing="12.0">
+                    <padding><Insets top="2" bottom="2"/></padding>
+                    <Separator HBox.hgrow="ALWAYS" style="-fx-opacity: 0.25;"/>
+                    <Label text="OR" style="-fx-text-fill: #9b9894; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    <Separator HBox.hgrow="ALWAYS" style="-fx-opacity: 0.25;"/>
+                </HBox>
+                <Button onAction="#handleOpenEmailLogin" maxWidth="Infinity" prefHeight="52.0" style="-fx-background-color: #363431; -fx-background-radius: 10; -fx-border-color: #484541; -fx-border-radius: 10; -fx-cursor: hand;">
+                    <graphic><HBox alignment="CENTER" spacing="12.0"><Label text="?" style="-fx-text-fill: #9ec5ff; -fx-font-size: 19px;"/><Label text="Continue with Email" style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;"/></HBox></graphic>
+                </Button>
+                <Hyperlink text="Play as Guest" onAction="#handleGuestLogin" style="-fx-text-fill: #bab8b5; -fx-font-size: 15px; -fx-font-weight: bold; -fx-underline: false; -fx-padding: 12 0 0 0;"/>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
