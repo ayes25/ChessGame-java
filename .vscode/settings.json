@@ -1,6 +1,17 @@
+
 {
     "java.project.sourcePaths": [
         "src"
     ],
-    "java.project.referencedLibraries": []
+    "java.project.referencedLibraries": [
+        "C:/Users/Hp/Downloads/openjfx-21.0.13.1_windows-x64_bin-sdk/javafx-sdk-21.0.13.1/lib/**/*.jar"
+    ],
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "C:/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot",
+            "default": true
+        }
+    ],
+    "java.jdt.ls.java.home": "C:/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot"
 }

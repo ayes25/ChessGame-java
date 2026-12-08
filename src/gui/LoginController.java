@@ -104,7 +104,9 @@ public class LoginController {
     }
 
     @FXML
+    
     private void handleSubmit() {
+        System.out.println("LOGIN BUTTON CLICKED");
         clearStatus();
         String username = usernameField.getText().trim();
         String password = passwordField.getText();
@@ -164,14 +166,14 @@ public class LoginController {
         GameSession.playerName = "Guest";
         navigateToNextScreen();
     }
-
-    private void navigateToNextScreen() {
-        try {
-            App.setRoot("main_menu");
-        } catch (IOException e) {
-            showError("Main Menu load karne mein masla aaya: " + e.getMessage());
-        }
+private void navigateToNextScreen() {
+    try {
+        ChessBoardApp.setRoot("main_menu");
+    } catch (IOException e) {
+        showError("Main Menu load karne mein masla aaya: " + e.getMessage());
     }
+}
+
 
     private void showError(String message) {
         statusLabel.setStyle("-fx-text-fill: #fca5a5; -fx-font-size: 12px;");

@@ -42,8 +42,8 @@ public class HistoryController {
         });
     }
 
-    @FXML
-    private void handleBack() throws IOException {
-        App.setRoot("main_menu");
-    }
+   @FXML
+private void handleBack() throws IOException {
+    ChessBoardApp.setRoot("main_menu");
+}
 }

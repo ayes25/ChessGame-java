@@ -66,7 +66,7 @@
                     <VBox alignment="CENTER" spacing="-8">
                         <Circle radius="24" fill="#81b64c"/>
                         <Rectangle width="62" height="12" arcWidth="10" arcHeight="10" fill="#76a843"/>
-                        <Polygon points="22,0 58,0 74,76 6,76" fill="#81b64c"/>
+                    <Polygon points="22,0,58,0,74,76,6,76" fill="#81b64c"/>
                         <Rectangle width="96" height="18" arcWidth="16" arcHeight="16" fill="#6d9c3d"/>
                     </VBox>
                 </StackPane>
