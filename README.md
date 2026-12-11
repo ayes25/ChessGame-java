@@ -1,8 +1,6 @@
 ﻿# Java-Based Chess Game with Player Management
 
 **Course:** CS-322 — Software Construction (BSCS Semester 5)  
-**Institution:** Islamabad Model College for Girls (IMCG), F-6/2, Islamabad  
-**Supervisor:** Ma'am Aqsa  
 
 ## Team Members & Module Ownership
 * **Ayesha Saeed (Roll No. 10):** Core Chess Engine (src/model/, src/engine/), Full-Stack Integration & SQLite JDBC Persistence (src/db/)
