@@ -3,9 +3,9 @@
 **Course:** CS-322 — Software Construction (BSCS Semester 5)  
 
 ## Team Members & Module Ownership
-* **Ayesha Saeed (Roll No. 10):** Core Chess Engine (src/model/, src/engine/), Full-Stack Integration & SQLite JDBC Persistence (src/db/)
-* **Javeria Qamar (Roll No. 19):** JavaFX Graphical User Interface & Board Design (src/gui/)
-* **Minahil Batool (Roll No. 29):** Minimax AI Opponent with Alpha-Beta Pruning (src/ai/)
+* **Ayesha Saeed:** Core Chess Engine (src/model/, src/engine/), Full-Stack Integration & SQLite JDBC Persistence (src/db/)
+* **Javeria Qamar:** JavaFX Graphical User Interface & Board Design (src/gui/)
+* **Minahil Batool:** Minimax AI Opponent with Alpha-Beta Pruning (src/ai/)
 
 ## Key Features (SRS v1.1 Compliant)
 * **Account Management:** User registration & login with SHA-256 password hashing (players table).
